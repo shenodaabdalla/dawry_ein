@@ -127,7 +127,8 @@ input,select{font:inherit;background:var(--bg);color:var(--txt);border:1px solid
 <nav class="tabs" id="tabs"></nav>
 <script type="application/json" id="st">{"show":true,"t":{"A1":"نينجا","A2":"ولاد الشارع","A3":"5%","B1":"المعاتية","B2":"علي الله","B3":"كتالونيا","C1":"الحريفة","C2":"اشياح زحل","C3":"جينرال","D1":"فريق ع","D2":"Zed fc","D3":"البط الكيني"},"r":{},"l":{}}</script>
 <script>
-const S=JSON.parse(document.getElementById('st').textContent);
+const DB='https://ain-b2440-default-rtdb.firebaseio.com/ain.json';
+const DEF=JSON.parse(document.getElementById('st').textContent);let S=JSON.parse(JSON.stringify(DEF));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GN={A:'أ',B:'ب',C:'ج',D:'د'},G=['A','B','C','D'],M=[];
 [[1,2],[3,1],[2,3]].forEach((p,r)=>G.forEach(g=>M.push({id:g+(r+1),g,h:g+p[0],a:g+p[1],m:'مجموعة '+GN[g]+' · جولة '+(r+1)})));
@@ -136,7 +137,7 @@ const GN={A:'أ',B:'ب',C:'ج',D:'د'},G=['A','B','C','D'],M=[];
  .forEach(k=>M.push({id:k[0],ko:1,m:k[1],h:k[2],a:k[3]}));
 const COL=['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#06b6d4','#3b82f6','#8b5cf6','#d946ef','#ec4899','#84cc16','#f43f5e'];
 const col=t=>COL[Object.keys(S.t).indexOf(t)];
-let LG={},AS=null;
+let LG={},AS=1;
 const hs=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const unl=()=>{try{return sessionStorage.getItem('ain_ok')=='1'}catch(e){return false}};
 const vLock=()=>'<div class="lock"><div>🔐</div>لوحة التحكم<br><input id="pin" type="password" placeholder="الباسورد" style="margin:12px 0;text-align:center"><button class="save" id="pgo" style="position:static">دخول</button><div id="perr" style="color:var(--lose);margin-top:8px"></div></div>';
@@ -213,7 +214,7 @@ function vKO(){
    '<div class="col"><div class="ct">نصف النهائي</div><div class="pr p2"><div class="sl">'+bm(z[0])+'</div><div class="sl">'+bm(z[1])+'</div></div></div>'+
    '<div class="col"><div class="ct">🏆 النهائي</div><div class="sl big">'+bm(mById('F'))+'</div></div></div>';
 }
-let canAdmin=false;
+let canAdmin=true;
 function vAdm(){
   let h='<div class="adm"><label><input type="checkbox" id="ashow" style="width:auto"'+(S.show?' checked':'')+'> إظهار المواعيد والماتشات للناس</label><h2>النتائج</h2>';
   M.forEach(m=>{
@@ -236,7 +237,7 @@ function render(){
 }
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;render();scrollTo(0,0)}};
 async function save(){
-  const btn=document.getElementById('save');btn.textContent='جاري النشر...';
+  const btn=document.getElementById('save');btn.textContent='جاري الحفظ...';
   try{
     const n={show:document.getElementById('ashow').checked,t:{},r:{},l:{}};
     const np=document.getElementById('npin').value.trim();if(np)n.pin=hs(np);else if(S.pin)n.pin=S.pin;
@@ -247,11 +248,9 @@ async function save(){
       if(s=='u'&&h===''&&a==='')return;
       n.r[row.dataset.id]={s,h:h===''?0:+h,a:a===''?0:+a,p:p&&p.value?p.value:null};
     });
-    const doc=document.documentElement.cloneNode(true);
-    doc.querySelector('#app').innerHTML='';doc.querySelector('#toast').innerHTML='';doc.querySelector('#tabs').innerHTML='';
-    doc.querySelector('#st').textContent=JSON.stringify(n).replace(/</g,'\\u003c');
-    const a=await claude.use('artifact');
-    await a.publish('<!doctype html>\n'+doc.outerHTML);
+    const r=await fetch(DB,{method:'PUT',body:JSON.stringify(n)});
+    if(!r.ok)throw 0;
+    S=n;LG={};diff();btn.textContent='تم الحفظ ✅';setTimeout(render,800);
   }catch(e){btn.textContent='حصل خطأ، جرب تاني';}
 }
 function toast(t){
@@ -275,18 +274,25 @@ if('Notification' in window&&Notification.permission=='default'){
   const b=document.getElementById('bell');b.hidden=false;
   b.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}b.hidden=true};
 }
-(async()=>{try{
-  const u=await claude.use('user'),a=await claude.use('artifact');
-  if(u&&a&&await u.canEdit()){canAdmin=true;try{AS=await claude.use('assets')}catch(e){}render()}
-}catch(e){}})();
+async function pull(){
+  try{
+    const r=await fetch(DB,{cache:'no-store'}),d=await r.json();
+    S=Object.assign({show:true,t:DEF.t},d||{});S.r=S.r||{};S.l=S.l||{};
+    if(!(tab=='a'&&unl()))render();
+    diff();
+  }catch(e){}
+}
+pull();
+try{const es=new EventSource(DB);es.addEventListener('put',pull);es.addEventListener('patch',pull)}catch(e){}
+setInterval(pull,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 document.addEventListener('change',async e=>{
   const k=e.target.dataset&&e.target.dataset.up;if(!k||!AS)return;
   try{
-    const bmp=await createImageBitmap(e.target.files[0]),c=document.createElement('canvas');c.width=c.height=192;
+    const bmp=await createImageBitmap(e.target.files[0]),c=document.createElement('canvas');c.width=c.height=96;
     const z=Math.min(bmp.width,bmp.height);
-    c.getContext('2d').drawImage(bmp,(bmp.width-z)/2,(bmp.height-z)/2,z,z,0,0,192,192);
-    const bl=await new Promise(r=>c.toBlob(r,'image/png')),res=await AS.upload(bl);
-    LG[k]=res.url;document.getElementById('lv_'+k).innerHTML=lg(k);
+    c.getContext('2d').drawImage(bmp,(bmp.width-z)/2,(bmp.height-z)/2,z,z,0,0,96,96);
+    LG[k]=c.toDataURL('image/png');document.getElementById('lv_'+k).innerHTML=lg(k);
   }catch(x){document.getElementById('lv_'+k).textContent='⚠️'}
 });
 document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.cl;if(k){LG[k]='';document.getElementById('lv_'+k).innerHTML=lg(k)}});
