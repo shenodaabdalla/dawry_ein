@@ -159,17 +159,75 @@ input,select{font:inherit;background:var(--bg);color:var(--txt);border:1px solid
 .ov p{font-size:20px;font-weight:800;margin:0}.ov small{margin-top:30px;opacity:.6}
 .ov .conf{z-index:51}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes zoomin{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ws{position:fixed;inset:0;z-index:60;background:radial-gradient(circle,rgba(20,100,55,.97),rgba(0,0,0,.97));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;animation:fi .3s;overflow:hidden}
+.ws .wt{font-size:22px;font-weight:900;color:var(--gold);animation:inR .5s both}
+.ws .cr{width:100px;height:112px;font-size:50px;margin:16px auto;animation:zoomin .9s cubic-bezier(.2,1.6,.4,1) both}.ws .cr.lg{width:170px;height:170px;box-shadow:0 0 50px var(--gold)}
+.ws h3{font-size:38px;margin:0;text-shadow:0 0 24px var(--gold);animation:zoomin .9s .2s both}
+.wsc{margin-top:12px;opacity:.9;font-weight:800;padding:0 12px}
+.ws .conf{z-index:61}
+.ov:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,201,41,.16) 0 10deg,transparent 10deg 20deg);animation:spin 24s linear infinite}
+.ov>*{position:relative}
+.ov .cr{animation:zoomin 1s cubic-bezier(.2,1.6,.4,1) both}
+.pd{display:flex;gap:12px;align-items:flex-end;justify-content:center;margin:10px 0 6px;min-height:260px}
+.pc{flex:1;max-width:160px;text-align:center}
+.pc .md{font-size:38px;animation:flt 2.4s ease-in-out infinite}
+.pc .nm{font-weight:900;font-size:14px;margin:4px 0;overflow-wrap:anywhere}
+.bar{margin-top:10px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--gold),#b8860b);transform-origin:bottom;animation:grow .9s .3s both;display:flex;justify-content:center;padding-top:10px;font:900 34px ui-monospace,monospace;color:#2a1a00}
+.pc.s .bar{background:linear-gradient(180deg,#e5e9f0,#8a96a8)}
+.awg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.awc{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px 8px;text-align:center;animation:rise .7s both;position:relative;overflow:hidden}
+.awc:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,201,41,.18) 50%,transparent 60%);background-size:250% 100%;animation:sheen 3s linear infinite;pointer-events:none}
+.awc.wide{grid-column:1/-1}
+.awc .ic{font-size:42px;animation:flt 2.5s ease-in-out infinite}
+.awc h4{margin:6px 0;font-size:12px;color:var(--gold)}
+.awc b{font-size:15px;display:block;overflow-wrap:anywhere}
+.aq{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:var(--ln);padding:3px 10px 3px 4px;border-radius:14px;font-size:11px;font-weight:800}
+.sty{position:fixed;inset:0;z-index:70;color:#fff;overflow:hidden;animation:fi .3s;transition:background .4s}
+.sty.b0{background:linear-gradient(160deg,#4c1d95,#1e3a8a)}.sty.b1{background:linear-gradient(160deg,#047857,#064e3b)}
+.sty.b2{background:linear-gradient(160deg,#be123c,#7c2d12)}.sty.b3{background:linear-gradient(160deg,#b45309,#451a03)}
+.sty.b4{background:linear-gradient(160deg,#0e7490,#1e1b4b)}.sty.b5{background:linear-gradient(160deg,#a21caf,#4c0519)}
+.sty.b6{background:linear-gradient(160deg,#1d4ed8,#0f172a)}
+.pg{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.pg i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.pg i u{display:block;height:100%;background:#fff;width:0}
+.pg i.d u{width:100%}.pg i.a u{animation:fillp 5.5s linear forwards}
+@keyframes fillp{to{width:100%}}
+.xx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);right:14px;z-index:4;background:rgba(0,0,0,.35);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px}
+.tp{position:absolute;top:70px;bottom:0;width:50%;z-index:2}.tp.l{left:0}.tp.r{right:0}
+.sb{position:absolute;inset:70px 18px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;z-index:3;pointer-events:none}
+.sb>*{animation:rise .7s both}
+.sb>*:nth-child(2){animation-delay:.2s}.sb>*:nth-child(3){animation-delay:.4s}.sb>*:nth-child(4){animation-delay:.6s}.sb>*:nth-child(5){animation-delay:.8s}.sb>*:nth-child(6){animation-delay:1s}
+.sb p{font-size:20px;font-weight:800;margin:0}.sb .sm{font-size:14px;opacity:.8}
+.rh{font-size:44px;font-weight:900;line-height:1.15;margin:0;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+.rb{font-size:84px;animation:bn 1.3s cubic-bezier(.3,.7,.5,1) infinite alternate}
+.em{font-size:76px;animation:flt 2.4s ease-in-out infinite}
+.nb b{font:900 104px ui-monospace,Menlo,monospace;text-shadow:0 0 30px rgba(255,255,255,.5)}
+.mr{display:flex;align-items:center;gap:6px}
+.mr .cr{width:64px;height:72px;font-size:30px;margin:0}.mr .cr.lg{width:76px;height:76px}
+.nb2{font:900 48px ui-monospace,Menlo,monospace;direction:ltr;min-width:110px}
+.sty .cr{margin:0 auto}.sty .cr.lg{width:130px;height:130px;box-shadow:0 0 40px rgba(255,255,255,.5)}
+.sty .pd{min-height:230px}.sty .pc .nm{font-size:15px}.sty .aq{background:rgba(255,255,255,.2)}
+.play{pointer-events:auto;margin-top:16px;border:0;border-radius:30px;background:var(--gold);color:#2a1a00;font:900 18px system-ui;padding:14px 30px;box-shadow:0 8px 24px rgba(255,201,41,.4)}
+.rc{margin:12px 0;padding:36px 16px;border-radius:26px;text-align:center;color:#fff;background:linear-gradient(160deg,#4c1d95,#1e3a8a);border:1px solid var(--ln)}
+.rc .rb{font-size:60px}.rc .rh{font-size:36px}.rc p{margin:10px 0 0;opacity:.9}
 </style>
 </head>
 <body>
-<div class="hero"><button class="bell" id="bell" hidden>🔔 فعّل الإشعارات</button><div class="ball">⚽</div><h1>دوري عين</h1><div class="en">AIN LEAGUE</div><div class="sub">📍 أرض عيشة الكبير · الجمعة 7:00 ص · ماتش 15 دقيقة</div><div class="pitch"></div></div>
+<div class="hero"><div class="ball">⚽</div><h1>دوري عين</h1><div class="en">AIN LEAGUE</div><div class="sub">📍 أرض عيشة الكبير · الجمعة 7:00 ص · ماتش 15 دقيقة</div><div class="pitch"></div></div>
 <div id="app"></div>
-<div id="toast"></div>
+
 <nav class="tabs" id="tabs"></nav>
 <script type="application/json" id="st">{"show":true,"t":{"A1":"نينجا","A2":"ولاد الشارع","A3":"5%","B1":"المعاتية","B2":"علي الله","B3":"كتالونيا","C1":"الحريفة","C2":"اشياح زحل","C3":"جينرال","D1":"فريق ع","D2":"Zed fc","D3":"البط الكيني"},"r":{},"l":{}}</script>
 <script>
 const DB='https://ain-b2440-default-rtdb.firebaseio.com/ain.json';
-const DEF=JSON.parse(document.getElementById('st').textContent);let S=JSON.parse(JSON.stringify(DEF));
+const DEF=JSON.parse(document.getElementById('st').textContent);
+DEF.aw=[{k:'g1',i:'👟',h:'هداف الدوري',n:'يوسف سامح',t:'A1',v:'10'},{k:'g2',i:'⚽',h:'ثاني الهدافين',n:'مينا نبيل',t:'D2',v:'9'},
+{k:'gk',i:'🧤',h:'القفاز الذهبي',n:'مشتر محمد عبدالتواب',t:'D1'},{k:'bt',i:'🏅',h:'أفضل فريق',t:'A1'},
+{k:'bd',i:'😈',h:'أكتر فريق مشاكس',t:'D2'},{k:'rf',i:'🗣️',h:'أكتر واحد زنّ على الحكام',n:'عمر عماد',t:'D2'},{k:'rr',i:'🟨',h:'أفضل حكم',n:'محمد عبدالدايم'}];let S=JSON.parse(JSON.stringify(DEF));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GN={A:'أ',B:'ب',C:'ج',D:'د'},G=['A','B','C','D'],M=[];
 [[1,2],[3,1],[2,3]].forEach((p,r)=>G.forEach(g=>M.push({id:g+(r+1),g,h:g+p[0],a:g+p[1],m:'مجموعة '+GN[g]+' · جولة '+(r+1)})));
@@ -178,7 +236,7 @@ const GN={A:'أ',B:'ب',C:'ج',D:'د'},G=['A','B','C','D'],M=[];
  .forEach(k=>M.push({id:k[0],ko:1,m:k[1],h:k[2],a:k[3]}));
 const COL=['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#06b6d4','#3b82f6','#8b5cf6','#d946ef','#ec4899','#84cc16','#f43f5e'];
 const col=t=>COL[Object.keys(S.t).indexOf(t)];
-let LG={},AS=1,POP=new Set(),KOSEEN=false,READY=false;
+let LG={},AS=1,POP=new Set(),LASTD=null,KOSEEN=false,READY=false;
 const hs=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const unl=()=>{try{return sessionStorage.getItem('ain_ok')=='1'}catch(e){return false}};
 const vLock=()=>'<div class="lock"><div>🔐</div>لوحة التحكم<br><input id="pin" type="password" placeholder="الباسورد" style="margin:12px 0;text-align:center"><button class="save" id="pgo" style="position:static">دخول</button><div id="perr" style="color:var(--lose);margin-top:8px"></div></div>';
@@ -262,6 +320,52 @@ function vKO(){
    '<div class="col"><div class="ct">نصف النهائي</div><div class="pr p2"><div class="sl">'+bm(z[0])+'</div><div class="sl">'+bm(z[1])+'</div></div></div>'+
    '<div class="col"><div class="ct">🏆 النهائي</div><div class="sl big"><div class="fw"><div class="tro">🏆</div>'+bm(mById('F'))+'</div></div></div></div>';
 }
+const tl=t=>t?'<div class="aq">'+lg(t)+'<span>'+esc(S.t[t])+'</span></div>':'';
+const pcs=(x,c,h)=>x&&x.n?'<div class="pc '+c+'"><div class="md">'+(c=='s'?'🥈':'🥇')+'</div><div class="nm">'+esc(x.n)+'</div>'+tl(x.t)+'<div class="bar" style="height:'+h+'px">'+esc(x.v)+'</div></div>':'';
+function vRecap(){
+  return '<div class="rc"><div class="rb">⚽</div><h1 class="rh">ريكاب<br>دوري عين</h1><p>رحلة الدوري كلها في دقيقة واحدة</p><button class="play" id="rplay">▶ شغّل الريكاب</button></div>';
+}
+function stats(){
+  let n=0,g=0,big=null,hi=null;
+  M.forEach(m=>{const r=R(m.id);if(r.s!='d')return;const t=r.h+r.a,d=Math.abs(r.h-r.a);n++;g+=t;if(!hi||t>hi.t)hi={m,t};if(d>0&&(!big||d>big.d))big={m,d}});
+  return {n,g,big,hi};
+}
+const ml=m=>{const r=R(m.id);return '<div class="mr">'+cr(tid(m.h))+'<div class="nb2">'+r.a+':'+r.h+'</div>'+cr(tid(m.a))+'</div><p>'+esc(lab(m.h))+' ضد '+esc(lab(m.a))+'</p>'};
+function slides(){
+  const st=stats(),A=S.aw||DEF.aw,f=k=>A.find(x=>x.k==k)||{},ch=tid(['w','F']),L=[];
+  const team=(i,h,t)=>t?'<p>'+i+' '+h+'</p>'+cr(t)+'<h1 class="rh">'+esc(S.t[t])+'</h1>':'';
+  const who=(i,h,x)=>x.n?'<p>'+i+' '+h+'</p><div class="em">'+i+'</div><h1 class="rh">'+esc(x.n)+'</h1>'+tl(x.t):'';
+  L.push('<div class="rb">⚽</div><h1 class="rh">ريكاب<br>دوري عين</h1><p>12 فريق · 4 مجموعات · أرض عيشة الكبير</p>');
+  if(st.n)L.push('<p>في الدوري ده لعبنا</p><div class="nb"><b class="cnt" data-n="'+st.n+'">0</b></div><p>ماتش</p><p>وسجلنا</p><div class="nb"><b class="cnt" data-n="'+st.g+'">0</b></div><p>هدف 🔥</p>');
+  if(st.big)L.push('<p>👊 أكبر فوز في الدوري</p>'+ml(st.big.m));
+  if(st.hi&&st.hi.t>0)L.push('<p>🎆 أكتر ماتش أهداف</p>'+ml(st.hi.m)+'<p class="sm">'+st.hi.t+' أهداف في ماتش واحد</p>');
+  if(ch)L.push('<p>🏆 بطل دوري عين</p><div class="em">👑</div>'+cr(ch)+'<h1 class="rh">'+esc(S.t[ch])+'</h1>');
+  const p=pcs(f('g1'),'',150)+pcs(f('g2'),'s',135);
+  if(p)L.push('<p>👟 هدّافين الدوري</p><div class="pd">'+p+'</div>');
+  L.push(who('🧤','القفاز الذهبي',f('gk')),team('🏅','أفضل فريق',f('bt').t),team('😈','أكتر فريق مشاكس',f('bd').t),who('🗣️','أكتر واحد زنّ على الحكام',f('rf')),who('🟨','أفضل حكم',f('rr')));
+  L.push('<div class="rb">💙</div><h1 class="rh">شكرًا لكل لاعب<br>وكل مشجع</h1><p>نشوفكم في دوري عين الجاي</p><button class="play" id="rr">↻ شوف تاني</button>');
+  return L.filter(Boolean);
+}
+let SI=0,ST=null,SL=[];
+function count(c){const n=+c.dataset.n,t0=performance.now();const tk=t=>{const p=Math.min(1,(t-t0)/1200);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1&&c.isConnected)requestAnimationFrame(tk)};requestAnimationFrame(tk)}
+function closeRecap(){clearTimeout(ST);const o=document.getElementById('sty');if(o)o.remove()}
+function show(i){
+  const o=document.getElementById('sty');if(!o)return;
+  if(i<0)i=0;if(i>=SL.length){closeRecap();return}
+  SI=i;
+  o.querySelectorAll('.pg i').forEach((e,k)=>{e.className=k<i?'d':k==i?'a':''});
+  o.className='sty b'+(i%7);
+  o.querySelector('.sb').innerHTML=SL[i];
+  o.querySelectorAll('.cnt').forEach(count);
+  clearTimeout(ST);if(i<SL.length-1)ST=setTimeout(()=>show(SI+1),5500);
+}
+function openRecap(){
+  closeRecap();SL=slides();
+  const o=document.createElement('div');o.id='sty';o.className='sty';
+  o.innerHTML='<div class="pg">'+SL.map(()=>'<i><u></u></i>').join('')+'</div><button class="xx">✕</button><div class="tp l"></div><div class="tp r"></div><div class="sb"></div>';
+  o.onclick=e=>{const c=e.target;if(c.closest('.xx'))closeRecap();else if(c.id=='rr')show(0);else if(c.classList.contains('l'))show(SI+1);else if(c.classList.contains('r'))show(SI-1)};
+  document.body.appendChild(o);show(0);
+}
 function champ(){
   const ch=tid(['w','F']);if(!ch||document.querySelector('.ov'))return;
   let seen;try{seen=localStorage.getItem('ain_champ')}catch(e){}
@@ -287,12 +391,13 @@ function vAdm(){
 function render(){
   if(!READY){document.getElementById('app').innerHTML='<div class="wrap"><div class="lock"><div class="ball">⚽</div>جاري تحميل النتايج...</div></div>';return}
   document.getElementById('app').innerHTML='<div class="wrap">'+(tab=='a'?'':banner())+
-    (tab=='m'?vMatches():tab=='t'?vTable():tab=='k'?vKO():(unl()?vAdm():vLock()))+'</div>';
+    (tab=='m'?vMatches():tab=='t'?vTable():tab=='k'?vKO():tab=='w'?vRecap():(unl()?vAdm():vLock()))+'</div>';
   POP=new Set();champ();
-  const tb=[['m','⚽','المباريات'],['t','📊','الترتيب'],['k','🏆','الإقصائيات']];
+  const tb=[['m','⚽','المباريات'],['t','📊','الترتيب'],['k','🏆','الإقصائيات'],['w','🎬','الريكاب']];
   if(canAdmin)tb.push(['a','⚙️','التحكم']);
   document.getElementById('tabs').innerHTML=tb.map(x=>'<button data-k="'+x[0]+'" class="'+(tab==x[0]?'on':'')+'"><span>'+x[1]+'</span>'+x[2]+'</button>').join('');
   const sv=document.getElementById('save');if(sv)sv.onclick=save;
+  const rp=document.getElementById('rplay');if(rp)rp.onclick=openRecap;
   const pg=document.getElementById('pgo');if(pg)pg.onclick=()=>{if(hs(document.getElementById('pin').value)==(S.pin||hs('1234'))){try{sessionStorage.setItem('ain_ok','1')}catch(e){}render()}else document.getElementById('perr').textContent='الباسورد غلط ❌'};
 }
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;if(tab=='k')KOSEEN=false;render();scrollTo(0,0)}};
@@ -300,6 +405,7 @@ async function save(){
   const btn=document.getElementById('save');btn.textContent='جاري الحفظ...';
   try{
     const n={show:document.getElementById('ashow').checked,t:{},r:{},l:{}};
+    n.aw=S.aw||DEF.aw;
     const np=document.getElementById('npin').value.trim();if(np)n.pin=hs(np);else if(S.pin)n.pin=S.pin;
     const L=Object.assign({},S.l||{},LG);Object.keys(L).forEach(k=>{if(L[k])n.l[k]=L[k]});
     document.querySelectorAll('[data-t]').forEach(i=>n.t[i.dataset.t]=i.value.trim()||S.t[i.dataset.t]);
@@ -313,31 +419,17 @@ async function save(){
     S=n;LG={};diff();btn.textContent='تم الحفظ ✅';setTimeout(render,800);
   }catch(e){btn.textContent='حصل خطأ، جرب تاني';}
 }
-function toast(t){
-  const d=document.createElement('div');d.textContent=t;document.getElementById('toast').appendChild(d);
-  setTimeout(()=>d.remove(),7000);
-  try{if('Notification' in window&&Notification.permission=='granted')new Notification('دوري عين ⚽',{body:t})}catch(e){}
-  try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
-}
 function diff(){
   const cur={};M.forEach(m=>{const r=R(m.id);cur[m.id]=(r.s||'u')+'|'+r.h+'|'+r.a});
   let prev=null;try{prev=JSON.parse(localStorage.getItem('ain_seen'))}catch(e){}
-  if(prev&&S.show)M.forEach(m=>{
-    const r=R(m.id);if(prev[m.id]==cur[m.id]||!r.s||r.s=='u')return;
-    POP.add(m.id);const a=lab(m.h),b=lab(m.a);
-    toast(r.s=='l'?'🔴 بدأ الماتش: '+a+' ضد '+b+(r.h+r.a?' ('+r.h+'-'+r.a+')':''):'✅ انتهى: '+a+' '+r.h+' - '+r.a+' '+b);
-  });
+  if(prev)M.forEach(m=>{const r=R(m.id);if(prev[m.id]!=cur[m.id]&&r.s&&r.s!='u')POP.add(m.id)});
   try{localStorage.setItem('ain_seen',JSON.stringify(cur))}catch(e){}
 }
 render();diff();
-if('Notification' in window&&Notification.permission=='default'){
-  const b=document.getElementById('bell');b.hidden=false;
-  b.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}b.hidden=true};
-}
 async function pull(){
   try{
     const r=await fetch(DB,{cache:'no-store'}),d=await r.json();
-    S=Object.assign({show:true,t:DEF.t},d||{});S.r=S.r||{};S.l=S.l||{};
+    S=Object.assign({show:true,t:DEF.t,aw:DEF.aw},d||{});S.r=S.r||{};S.l=S.l||{};
     diff();READY=true;
     if(!(tab=='a'&&unl()))render();
   }catch(e){if(!READY){READY=true;render()}}
