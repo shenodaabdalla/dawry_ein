@@ -118,6 +118,47 @@ input,select{font:inherit;background:var(--bg);color:var(--txt);border:1px solid
 .bt .lg2{flex:none;width:22px;height:22px;font-size:11px}
 .bt span:not(.lg2){flex:1;min-width:0;overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bt em{flex:none}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes fly{from{opacity:0;transform:translateX(36px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes draw{from{opacity:0}to{opacity:1}}
+@keyframes rot{to{--ang:360deg}}
+@keyframes sheen{to{background-position:-200% 0}}
+@keyframes popk{30%{transform:scale(1.12);box-shadow:0 0 34px var(--gold)}}
+@keyframes glow{50%{box-shadow:0 0 28px rgba(255,59,78,.7)}}
+@keyframes inR{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes vs{50%{transform:scale(1.3);text-shadow:0 0 26px var(--gold)}}
+@keyframes flt{50%{transform:translateY(-10px) rotate(6deg)}}
+@keyframes fi{from{opacity:0}}
+.in .bm{animation:fly .6s both}
+.in .col:nth-child(1) .bm{animation-delay:.15s}.in .col:nth-child(2) .bm{animation-delay:.9s}.in .col:nth-child(3) .bm{animation-delay:1.6s}
+.in .pr:after,.in .pr:before{animation:draw .5s both}
+.in .col:nth-child(1) .pr:after,.in .col:nth-child(1) .pr:before{animation-delay:.7s}
+.in .col:nth-child(2) .pr:after,.in .col:nth-child(2) .pr:before{animation-delay:1.4s}
+.bm.pop{animation:popk .9s}
+.bm.l{animation:glow 1.4s infinite}
+.bm.fin{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),var(--gold),#ff7a00,var(--gold),transparent,var(--gold)) border-box;animation:rot 3s linear infinite;box-shadow:0 0 28px rgba(255,201,41,.45)}
+.bm{position:relative}
+.bm i.lv{position:absolute;top:-8px;left:6px;z-index:2;background:var(--live);color:#fff;font:900 9px system-ui;padding:2px 6px;border-radius:8px;font-style:normal;animation:glow 1s infinite}
+.bt.wn{background:linear-gradient(90deg,rgba(255,201,41,.15),rgba(255,201,41,.4),rgba(255,201,41,.15));background-size:200% 100%;animation:sheen 2.5s linear infinite}
+.fw{position:relative;width:100%}
+.tro{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:52px;line-height:1;margin-bottom:4px;filter:drop-shadow(0 0 14px var(--gold));animation:flt 2.2s ease-in-out infinite}
+.ft{margin:12px 0;padding:16px 10px;border-radius:24px;background:radial-gradient(circle at 50% 0,#1c4a8a,var(--card) 70%);border:1px solid var(--ln);overflow:hidden}
+.ft.lv{border-color:var(--live);animation:glow 1.4s infinite}
+.fk{text-align:center;font-size:12px;font-weight:900;color:var(--gold);margin-bottom:12px}
+.fr{display:flex;align-items:center;gap:4px}
+.fs{flex:1;text-align:center;min-width:0}.fs b{font-size:14px;display:block;overflow-wrap:anywhere}
+.fs .cr{width:66px;height:74px;margin:0 auto 8px;font-size:30px}
+.fs .cr.lg{width:80px;height:80px}
+.fs.a1{animation:inR .8s both}.fs.a2{animation:inL .8s both}
+.fv{font:900 36px ui-monospace,Menlo,monospace;color:var(--gold);direction:ltr;min-width:84px;text-align:center;animation:vs 1.3s infinite;text-shadow:0 0 16px rgba(255,201,41,.6)}
+.ov{position:fixed;inset:0;z-index:50;background:radial-gradient(circle,#4a3300,#000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;animation:fi .6s;overflow:hidden}
+.ov .cr{width:90px;height:100px;font-size:44px;margin:0 auto}.ov .cr.lg{width:160px;height:160px;box-shadow:0 0 50px var(--gold)}
+.ov .crown{font-size:70px;animation:flt 2s ease-in-out infinite}
+.ov h3{font-size:42px;margin:14px 0 4px;color:var(--gold);text-shadow:0 0 24px var(--gold)}
+.ov p{font-size:20px;font-weight:800;margin:0}.ov small{margin-top:30px;opacity:.6}
+.ov .conf{z-index:51}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -137,7 +178,7 @@ const GN={A:'أ',B:'ب',C:'ج',D:'د'},G=['A','B','C','D'],M=[];
  .forEach(k=>M.push({id:k[0],ko:1,m:k[1],h:k[2],a:k[3]}));
 const COL=['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#06b6d4','#3b82f6','#8b5cf6','#d946ef','#ec4899','#84cc16','#f43f5e'];
 const col=t=>COL[Object.keys(S.t).indexOf(t)];
-let LG={},AS=1;
+let LG={},AS=1,POP=new Set(),KOSEEN=false,READY=false;
 const hs=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const unl=()=>{try{return sessionStorage.getItem('ain_ok')=='1'}catch(e){return false}};
 const vLock=()=>'<div class="lock"><div>🔐</div>لوحة التحكم<br><input id="pin" type="password" placeholder="الباسورد" style="margin:12px 0;text-align:center"><button class="save" id="pgo" style="position:static">دخول</button><div id="perr" style="color:var(--lose);margin-top:8px"></div></div>';
@@ -177,10 +218,10 @@ function card(m){
   let pen='';
   if(m.ko&&s=='d'&&r.h==r.a&&r.p)pen='<div class="pen">🎯 فاز بركلات الترجيح: '+esc(S.t[r.p=='h'?th:ta])+'</div>';
   return '<div class="mc '+s+'"><div class="mt"><span>'+esc(meta)+'</span><span class="pill">'+stl+'</span></div><div class="bug">'+sd(m.h,th)+
-   '<div class="mid"><div class="sc'+(s=='u'?' vs':'')+'">'+(s=='u'?'VS':r.h+':'+r.a)+'</div></div>'+sd(m.a,ta)+'</div>'+pen+'</div>';
+   '<div class="mid"><div class="sc'+(s=='u'?' vs':'')+'">'+(s=='u'?'VS':r.a+':'+r.h)+'</div></div>'+sd(m.a,ta)+'</div>'+pen+'</div>';
 }
 const lock='<div class="lock"><div>🔒</div>المواعيد هتتعلن قريب، خليك متابع!</div>';
-let tab='m';
+let tab='k';
 function banner(){
   const ch=tid(['w','F']);
   if(ch){if(!document.querySelector('.conf'))for(let i=0;i<14;i++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','🏆','⭐','🎊'][i%4];c.style.left=(i*7.3)+'%';c.style.animationDelay=(i*.3)+'s';document.body.appendChild(c)}return '<div class="banner champ">🏆 بطل دوري عين: '+esc(S.t[ch])+' 👑</div>'}
@@ -204,15 +245,32 @@ function vTable(){
 function bm(m){
   const r=R(m.id),s=r.s||'u',w=s=='d'?tid(['w',m.id]):null;
   const row=(x,v)=>{const t=tid(x);return '<div class="bt'+(w?(t==w?' wn':' ls'):'')+'">'+lg(t)+'<span>'+esc(lab(x))+'</span><em>'+(s=='u'?'':v)+'</em></div>'};
-  return '<div class="bm '+s+(m.id=='F'?' fin':'')+'">'+row(m.h,r.h)+row(m.a,r.a)+'</div>';
+  return '<div class="bm '+s+(m.id=='F'?' fin':'')+(POP.has(m.id)?' pop':'')+'">'+(s=='l'?'<i class="lv">LIVE</i>':'')+row(m.h,r.h)+row(m.a,r.a)+'</div>';
+}
+function feat(){
+  const K=M.filter(m=>m.ko),nx=K.find(m=>R(m.id).s=='l')||K.find(m=>(R(m.id).s||'u')=='u'&&tid(m.h)&&tid(m.a));
+  if(!nx)return '';
+  const r=R(nx.id),l=r.s=='l';
+  return '<div class="ft'+(l?' lv':'')+'"><div class="fk">'+(l?'🔴 مباشر الآن':'⏭️ الماتش الجاي')+' · '+esc(nx.m)+'</div><div class="fr"><div class="fs a1">'+cr(tid(nx.h))+'<b>'+esc(lab(nx.h))+'</b></div><div class="fv">'+(l?r.a+':'+r.h:'VS')+'</div><div class="fs a2">'+cr(tid(nx.a))+'<b>'+esc(lab(nx.a))+'</b></div></div></div>';
 }
 function vKO(){
   if(!S.show)return lock;
+  const an=!KOSEEN;KOSEEN=true;
   const q=['Q1','Q2','Q3','Q4'].map(mById),z=['S1','S2'].map(mById);
-  return '<h2>شجرة الأدوار الإقصائية</h2><div class="tree">'+
+  return feat()+'<h2>🔥 شجرة الأدوار الإقصائية</h2><div class="tree'+(an?' in':'')+'">'+
    '<div class="col"><div class="ct">ربع النهائي</div><div class="pr">'+bm(q[0])+bm(q[1])+'</div><div class="pr">'+bm(q[2])+bm(q[3])+'</div></div>'+
    '<div class="col"><div class="ct">نصف النهائي</div><div class="pr p2"><div class="sl">'+bm(z[0])+'</div><div class="sl">'+bm(z[1])+'</div></div></div>'+
-   '<div class="col"><div class="ct">🏆 النهائي</div><div class="sl big">'+bm(mById('F'))+'</div></div></div>';
+   '<div class="col"><div class="ct">🏆 النهائي</div><div class="sl big"><div class="fw"><div class="tro">🏆</div>'+bm(mById('F'))+'</div></div></div></div>';
+}
+function champ(){
+  const ch=tid(['w','F']);if(!ch||document.querySelector('.ov'))return;
+  let seen;try{seen=localStorage.getItem('ain_champ')}catch(e){}
+  if(seen==ch)return;
+  try{localStorage.setItem('ain_champ',ch)}catch(e){}
+  const o=document.createElement('div');o.className='ov';
+  o.innerHTML='<div class="crown">👑</div>'+cr(ch)+'<h3>'+esc(S.t[ch])+'</h3><p>🏆 بطل دوري عين 🏆</p><small>اضغط للإغلاق</small>';
+  for(let i=0;i<40;i++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','🏆','⭐','🎊','✨'][i%5];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*3+'s';c.style.fontSize=(18+Math.random()*20)+'px';o.appendChild(c)}
+  o.onclick=()=>o.remove();document.body.appendChild(o);
 }
 let canAdmin=true;
 function vAdm(){
@@ -227,15 +285,17 @@ function vAdm(){
   return h;
 }
 function render(){
+  if(!READY){document.getElementById('app').innerHTML='<div class="wrap"><div class="lock"><div class="ball">⚽</div>جاري تحميل النتايج...</div></div>';return}
   document.getElementById('app').innerHTML='<div class="wrap">'+(tab=='a'?'':banner())+
     (tab=='m'?vMatches():tab=='t'?vTable():tab=='k'?vKO():(unl()?vAdm():vLock()))+'</div>';
+  POP=new Set();champ();
   const tb=[['m','⚽','المباريات'],['t','📊','الترتيب'],['k','🏆','الإقصائيات']];
   if(canAdmin)tb.push(['a','⚙️','التحكم']);
   document.getElementById('tabs').innerHTML=tb.map(x=>'<button data-k="'+x[0]+'" class="'+(tab==x[0]?'on':'')+'"><span>'+x[1]+'</span>'+x[2]+'</button>').join('');
   const sv=document.getElementById('save');if(sv)sv.onclick=save;
   const pg=document.getElementById('pgo');if(pg)pg.onclick=()=>{if(hs(document.getElementById('pin').value)==(S.pin||hs('1234'))){try{sessionStorage.setItem('ain_ok','1')}catch(e){}render()}else document.getElementById('perr').textContent='الباسورد غلط ❌'};
 }
-document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;render();scrollTo(0,0)}};
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;if(tab=='k')KOSEEN=false;render();scrollTo(0,0)}};
 async function save(){
   const btn=document.getElementById('save');btn.textContent='جاري الحفظ...';
   try{
@@ -264,7 +324,7 @@ function diff(){
   let prev=null;try{prev=JSON.parse(localStorage.getItem('ain_seen'))}catch(e){}
   if(prev&&S.show)M.forEach(m=>{
     const r=R(m.id);if(prev[m.id]==cur[m.id]||!r.s||r.s=='u')return;
-    const a=lab(m.h),b=lab(m.a);
+    POP.add(m.id);const a=lab(m.h),b=lab(m.a);
     toast(r.s=='l'?'🔴 بدأ الماتش: '+a+' ضد '+b+(r.h+r.a?' ('+r.h+'-'+r.a+')':''):'✅ انتهى: '+a+' '+r.h+' - '+r.a+' '+b);
   });
   try{localStorage.setItem('ain_seen',JSON.stringify(cur))}catch(e){}
@@ -278,9 +338,9 @@ async function pull(){
   try{
     const r=await fetch(DB,{cache:'no-store'}),d=await r.json();
     S=Object.assign({show:true,t:DEF.t},d||{});S.r=S.r||{};S.l=S.l||{};
+    diff();READY=true;
     if(!(tab=='a'&&unl()))render();
-    diff();
-  }catch(e){}
+  }catch(e){if(!READY){READY=true;render()}}
 }
 pull();
 try{const es=new EventSource(DB);es.addEventListener('put',pull);es.addEventListener('patch',pull)}catch(e){}
